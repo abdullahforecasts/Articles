@@ -1,0 +1,225 @@
+I am assuming you are not familiar with anything related to math . That's ok i will discuss about a pattern in this article which is essentially a wave pattern , which goes up than down than again up and keeps on going this way, we call that a sine wave in easier terms.
+
+We all play games of different types ranging from all ages mapped to all gaming categories . we have seen this sine pattern in games a lot of times but we have never noticed it much but my curiosity made me do so . Have you ever played _Castlevania_? If so do you remember Medusa heads ? By the way i haven't as well just took a reference from a artcile i read . Have a look on them
+
+<table border="0" style="border: none;">
+  <tr>
+    <td style="border: none; padding: 5px;">
+      <img src="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/tyxvf6wech41rqne7n8l.gif" width="345" height="145" alt="Figure 2.1">
+    </td>
+    <td style="border: none; padding: 5px;">
+      <img src="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/lc8di53vnjc8i3ll9r55.gif" width="345" height="145" alt="Figure 2.2">
+    </td>
+  </tr>
+</table>
+
+Yes! you got it right they are flying in the pattern of sine waves and trust me the maths behind it is super simple , its just a sine wave equation. Lets say medusa starting position is (x,y)
+
+```
+f(x) = A * sin(B * (x - C)) + D
+```
+
+**What A, B , C  and D  Control for Sine pattern?**
+
+**A**: The peak height of medusa (how high and low it should go)
+**B**: How close the full wave cycles should be to each other. The closer the value is to 0 the wider the waves are.
+
+
+<table border="0" style="border: none;">
+  <tr>
+    <td style="border: none; padding: 5px;">
+      <img src="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/p0ybxbikneplhrw26z6s.png" width="345" alt="Figure 2.3">
+    </td>
+    <td style="border: none; padding: 5px;">
+      <img src="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/fy1c0zf36rhd8frmk4og.png" width="345" alt="Figure 2.4">
+    </td>
+  </tr>
+</table>
+
+
+**C**: The horizontal offset that shifts starting position of MS
+**_Easier said:_** whether the medusa should start from the peak , middle or bottom of sine wave pattern
+
+
+<table border="0" style="border: none;">
+  <tr>
+    <td style="border: none; padding: 2px;">
+      <img src="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/t6sy3gxz9i8bkn4uswby.png" width="260" alt="Image 1">
+    </td>
+    <td style="border: none; padding: 2px;">
+      <img src="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/uaq7d6ycpaw0c1nfdf5g.png" width="260" alt="Image 2">
+    </td>
+    <td style="border: none; padding: 2px;">
+      <img src="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/3ufmo2rzhevcf2391yn2.png" width="260" alt="Image 3">
+    </td>
+  </tr>
+</table>
+
+
+**D**: The vertical offset that shifts starting position of MS
+**_Easier said:_** whether the medusa should make the sine pattern near the ceiling , low near the ground or middle of both
+
+<table border="0" style="border: none;">
+  <tr>
+    <td style="border: none; padding: 2px;">
+      <img src="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/5xhd3xujkmc9122w33wm.png" width="260" alt="Image 1">
+    </td>
+    <td style="border: none; padding: 2px;">
+      <img src="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/7cbhw88mg4cksnia6wvv.png" width="260" alt="Image 2">
+    </td>
+    <td style="border: none; padding: 2px;">
+      <img src="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/hmmjoin5ou7v0frbehfs.png" width="260" alt="Image 3">
+    </td>
+  </tr>
+</table>
+
+
+Thats all about the great medusas, by changing the values of A , B , C and D you can spawn medusa anywhere on the screen and make them move following the sine wave pattern .
+
+Language independent pseudo code is available below :
+
+```
+function getMedusaY(x, A, B, C, D):
+    return A * sin(B * (x - C)) + D
+
+loop:
+    medusa.y = getMedusaY(medusa.x, A, B, C, D)
+    medusa.x = medusa.x + speed
+```
+_To use this, update_ **medusa.x** _continuously each frame as the sprite moves horizontally across the screen._
+
+_Pass that x value into_ **getMedusaY()** _to automatically compute and set its wavy height position on the screen._
+
+## _How do games make water move so smoothly?_
+
+Now have you ever wondered how the water and it's waves are made in the games ?
+Once you understand the power of sine equation recreating this in any environment either in some simulation software like **GeoGebra** or some **IDE** like Visual Studio will be a piece of cake .
+
+Have a look at this equation which i used to recreate similar ocean :
+
+```
+f(x)=A sin(B (x-t))+C sin(2.5 B (x+t))+D
+```
+
+<table border="0" style="border: none;">
+  <tr>
+    <td style="border: none; padding: 5px;">
+      <img src="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/8dkr06lcgi7yxtbn0ej3.gif" width="310" height="200" style="object-fit: cover;" alt="Terraria Water">
+    </td>
+    <td style="border: none; padding: 5px;">
+      <img src="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/1nm1ot2ppjleguo1xr52.gif" width="310" height="200" style="object-fit: cover;" alt="GeoGebra Water Simulation">
+    </td>
+  </tr>
+</table>
+
+
+**Decoding the Combined Water Surface Function**
+When you build real-looking water, a single smooth sine wave looks too stiff-like a piece of rubber moving back and forth. Real water is choppy, sloshing, and unpredictable!
+
+**Why did we add two sine functions together?**
+We merged two different waves into one equation. The first sine wave creates the big rolling ocean swell, while the second sine wave creates small surface ripples. When you add them together, their peaks and valleys overlap continuously to fake realistic, sloshing water dynamics!
+
+**Why did we multiply B by 2.5 in the second wave?**
+By making the second wave 2.5 times tighter/faster, the small surface ripples wiggle at a completely different frequency than the big main swell. This prevents the two waves from lining up predictably, giving the water an organic, natural look rather than a repetitive pattern.
+
+**What A, B , C  and D  Control for Water?**
+
+**A**: The height of the main wave
+_**Easier said:**_ whether the water has tiny calm ripples or huge stormy ocean waves.
+**B**: The tightness of the waves
+_**Easier said:**_ whether the wave peaks are stretched far apart or packed closely together.
+**C**: The size of the surface chop
+_**Easier said:**_ controls how strong the smaller surface ripples look on top of the big wave.
+**D**: The water level
+_**Easier said:**_ sets how high or low the pool of water sits on the screen.
+
+Language independent pseudo code is available below :
+
+```
+function getWaterHeight(x, t, A, B, C, D):
+    return A * sin(B * (x - t)) + C * sin(2.5 * B * (x + t)) + D
+
+loop:
+    t = t + deltaTime
+    for each column x on screen:
+        waterSurfaceY[x] = getWaterHeight(x, t, A, B, C, D)
+```
+
+_To use this, increment **t** over time in your main game loop to keep the water continuously sloshing._
+_Loop through each horizontal **x** point along the water line to recalculate and draw the dynamic surface height._
+
+**Tip:** By spawning multiple Waves on each other with the slight difference in parameter D the Beach shores are created in various games.
+
+## Something smokey?
+Have you ever observed smoke or some flashy fire flares? I have a very good example to visualize . Have a look at Figure below , this is a loot cart from a very famous game Clash of Clans . Can you see the smoke coming out of it? Isn't it a sine wave pattern but in the vertical format? I have used this equation in GeoGebra
+
+<table border="0" style="border: none;">
+  <tr>
+    <td style="border: none; padding: 5px;">
+      <img src="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/td3ya9loahn5l556b5tl.gif" width="310" height="200" style="object-fit: cover;" alt="COC Loot Cart">
+    </td>
+    <td style="border: none; padding: 5px;">
+      <img src="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/9yiav09y4i1lhkkchgum.gif" width="310" height="200" style="object-fit: cover;" alt="GeoGebra Smoke Wave">
+    </td>
+  </tr>
+</table>
+
+
+```
+x=A sin(B (y-C))+D
+```
+**A** and **B** values variations deal with the horizontal and vertical stretch respectively and  **C** and **D** values deal with the horizontal and vertical shift of the smoke wave
+
+Language independent pseudo code is available below :
+
+```
+function getSmokeX(y, A, B, C, D):
+    return A * sin(B * (y - C)) + D
+
+loop:
+    particle.y = particle.y + riseSpeed
+    particle.x = getSmokeX(particle.y, A, B, C, D)
+```
+_To use this, gradually increase the smoke particle's_ **y** _position to make it rise upward over time._
+_Feed that rising_ **y** _height into_ **getSmokeX()** _so the particle sways left and right in a wavy smoke path._
+
+## _What gives dragon flight its rhythm?_
+This part is very interesting and i believe _40%_ of the troops in **Clash of Clans** are based on this alteration of sine equation , the idle hovering of all the dragons . Have a look at all the figures from the game presented below
+
+
+![Image description](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/1ob99425j02ct42278e9.gif)
+
+
+A similar pattern can be seen for _Yellow Koopa Paratroopa_ from Marion Run series
+
+
+<div align="center">
+  <img src="https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/vql6rrd59ar394xhjhsp.gif" width="200" alt="Dragon Motion Animation">
+</div>
+
+Can you see the smooth hovering pattern ? I used the below equation in GeoGebra to replicate such hovering
+
+```
+Y = baseY + hoverHeight * sin(hoverSpeed * t)
+```
+
+
+![Image description](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/f29blsd701t6ozb2mgl1.gif)
+
+
+Language independent pseudo code is available below :
+
+```
+function getHoverY(baseY, hoverHeight, hoverSpeed, t):
+    return baseY + hoverHeight * sin(hoverSpeed * t)
+
+loop:
+    t = t + deltaTime
+    dragon.y = getHoverY(baseY, hoverHeight, hoverSpeed, t)
+```
+_To use this, keep track of elapsed time_ **t** _and update it every frame using delta time._
+_Assign the output of_ **getHoverY()** _directly to your character's_ **y** _position to produce a floating hover animation._
+
+A very similar pattern is seen in flashy coins and power-ups hovering in several games. While game studios rarely publish their source code, standard 2D game architecture from engines like Unity to custom mobile engines relies on sine functions _sin(t)_ for floating idle animations. By driving an entity's vertical offset with a sine wave, developers achieve smooth, natural hovering without wasting memory on extra animation frames.
+
+So now you know the abstract and i believe your perspective of perceiving the sine waves and your immersive game-play analysis has been upgraded. My next article will be about something that made me curious to know about it while i was typing this all stuff on my **Notepad**.
